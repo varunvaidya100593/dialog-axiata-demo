@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MyDialog · with Dia</title>
+<title>MyDialog · Dia (chat) and Ravi (voice)</title>
 <meta name="description" content="Demo: Dialog self-care with Dia, a multimodal AI agent on the Kore.ai Agent Platform. Chat or talk in English, Sinhala or Tamil and watch the page follow the conversation.">
 <style>
 :root{--red:#C8102E;--red2:#9E0B23;--ink:#1d1d1f;--mut:#6b6b73;--bg:#f4f5f8;--card:#fff;--line:#e6e7ec;--ok:#0f8a4b;--warn:#b26b00;--sky:#fdf1f3}
@@ -161,7 +161,7 @@ aside{position:sticky;top:120px}
       <div class="banner warn" id="bnAgent"><span>🎧</span><span id="bnAgentT"></span></div>
       <div class="card hero">
         <h1 id="greet">Ayubowan · Vanakkam · Hello</h1>
-        <p>Chat or talk to Dia in English, සිංහල or தமிழ். The page follows the conversation.</p>
+        <p>Chat with Dia or call Ravi, our voice agent, in English, සිංහල or தமிழ். The page follows the conversation.</p>
         <div class="chips">
           <button class="chip" data-say="Hi, my number is 0771234567. What's my main balance?">💰 Check my balance</button>
           <button class="chip" data-say="Mama labana sathiye Dubai yanawa, roaming active da?">✈️ Roaming (Singlish)</button>
@@ -172,9 +172,9 @@ aside{position:sticky;top:120px}
       <div class="card" id="c-account">
         <h2>My prepaid account <small id="accNo">077 123 4567 · 1 FOR 1 Plan</small></h2>
         <div class="tiles">
-          <div class="tile locked" id="t-wallet"><div class="k">Main wallet</div><div class="v">🔒 Verify with Dia</div><div class="s">LKR</div></div>
-          <div class="tile locked" id="t-data"><div class="k">Data balance</div><div class="v">🔒 Verify with Dia</div><div class="s" id="t-dataS">&nbsp;</div></div>
-          <div class="tile locked" id="t-roam"><div class="k">Roaming</div><div class="v">🔒 Verify with Dia</div><div class="s" id="t-roamS">&nbsp;</div></div>
+          <div class="tile locked" id="t-wallet"><div class="k">Main wallet</div><div class="v">🔒 Verify to see</div><div class="s">LKR</div></div>
+          <div class="tile locked" id="t-data"><div class="k">Data balance</div><div class="v">🔒 Verify to see</div><div class="s" id="t-dataS">&nbsp;</div></div>
+          <div class="tile locked" id="t-roam"><div class="k">Roaming</div><div class="v">🔒 Verify to see</div><div class="s" id="t-roamS">&nbsp;</div></div>
           <div class="tile" id="t-tk"><div class="k">Open tickets</div><div class="v" id="t-tkV">0</div><div class="s">this session</div></div>
         </div>
       </div>
@@ -219,15 +219,15 @@ aside{position:sticky;top:120px}
     <div class="dia">
       <div class="diahead">
         <div class="orb" id="orb"></div>
-        <div><b>Dia</b><span class="st" id="st">Connecting…</span></div>
+        <div><b id="who">Dia</b><span class="st" id="st">Connecting…</span></div>
         <div class="callbtns">
-          <button class="btn call click2CallBtn" id="callBtn" title="Call Dia (pipeline voice)" data-action="call" data-ui="orb">📞 Call</button>
+          <button class="btn call click2CallBtn" id="callBtn" title="Call Ravi, Dialog's voice agent (pipeline voice)" data-action="call" data-ui="orb">📞 Call Ravi</button>
           <button class="btn ghost hidden" id="muteBtn">🎙️</button>
           <button class="btn end hidden" id="endBtn">End</button>
         </div>
       </div>
       <div class="callinfo" id="callinfo"></div>
-      <div class="now" id="now">Chat below, or press Call to talk. Dia keeps this page in sync with the conversation.</div>
+      <div class="now" id="now">Chat with Dia below, or press Call Ravi to talk. The page stays in sync with the conversation.</div>
       <div class="feed" id="feed"></div>
       <div class="compose">
         <input id="inp" placeholder="Type in English, සිංහල or தமிழ்…" autocomplete="off">
@@ -256,12 +256,12 @@ aside{position:sticky;top:120px}
     <h4>Journey 2 · Tanglish / Tamil</h4>
     <div class="line">Vanakkam, en number 0771234567, PIN 456010. En data balance enna?<i>Hello, my number…, PIN…. What is my data balance?</i></div>
     <div class="line">10GB plan activate pannanum<i>I want to activate the 10 GB plan.</i></div>
-    <div class="line">எனக்கு ஒரு agent கூட பேசணும்<i>I need to talk to an agent.</i></div>
+    <div class="line">எனக்கு ஒரு agent-ஓட கதைக்கோணும்<i>I need to talk to an agent.</i></div>
     <h4>Sinhala / FAQ</h4>
     <div class="line">රීලෝඩ් ලෝන් එක ගන්නේ කොහොමද?<i>How do I get a Reload Loan?</i></div>
     <div class="line">What happens when my roaming data quota is used up?</div>
     <h4>Voice (pipeline, via Kore VG click-to-call)</h4>
-    <div style="color:#6b6b73">Number attached to Dia's voice channel in Studio (dev). Saved in this browser.</div>
+    <div style="color:#6b6b73">Number attached to Ravi's voice channel in Studio (dev). Saved in this browser.</div>
     <input id="botNum" placeholder="+1… or +94… voice channel number">
     <h4>Session</h4>
     <div class="line" id="newSess">↻ Start a new conversation (reload)</div>
@@ -420,15 +420,15 @@ function speak(text) {
   speechSynthesis.cancel(); speechSynthesis.speak(u);
 }
 
-/* ---------- voice: PIPELINE via click-to-call (WebRTC SIP -> Kore VG -> Dia voice channel) ----------
+/* ---------- voice: PIPELINE via click-to-call (WebRTC SIP -> Kore VG -> Ravi voice channel) ----------
    Web SDK browser voice is served by the realtime path ("realtime voice not configured for this deployment").
-   Dia's pipeline voice (STT -> Dia -> TTS) runs on the Kore VG voice channel, so the page dials that channel. */
+   Ravi's pipeline voice (STT -> Ravi -> TTS) runs on the Kore VG voice channel, so the page dials that channel. */
 const qs = new URLSearchParams(location.search);
 const C2C = {
   botNumber: qs.get("bot") || localStorage.getItem("dia_bot_number") || "+12244381651",
   sbc: qs.get("sbc") || "wss://savg-cusprd-sbc1.kore.ai:8443",
   domain: qs.get("domain") || "ablprod.korevg.kore.ai",
-  botName: "Dia · Dialog",
+  botName: "Ravi · Dialog",
 };
 if (qs.get("bot")) localStorage.setItem("dia_bot_number", qs.get("bot"));
 function setOrb(state, label) {
@@ -441,10 +441,10 @@ function applyC2C() {
   b.setAttribute("data-addresses", C2C.sbc); b.setAttribute("data-domain", C2C.domain);
   b.setAttribute("data-botPhoneNumber", C2C.botNumber); b.setAttribute("data-botId", C2C.botNumber); b.setAttribute("data-botName", C2C.botName);
   b.setAttribute("data-ctcContext", (sdk && sdk.getSessionId && sdk.getSessionId()) || "web");
-  $("callinfo").textContent = C2C.botNumber ? "📞 Pipeline voice · Kore VG · " + C2C.botNumber : "📞 Set Dia's voice number in ⚙ (or add ?bot=+…) to enable calls";
+  $("callinfo").textContent = C2C.botNumber ? "📞 Pipeline voice · Kore VG · " + C2C.botNumber : "📞 Set Ravi's voice number in ⚙ (or add ?bot=+…) to enable calls";
   $("botNum").value = C2C.botNumber;
 }
-/* ---------- screen relay: Dia (voice) -> Supabase dlg-screen -> this page ---------- */
+/* ---------- screen relay: Ravi (voice) -> Supabase dlg-screen -> this page ---------- */
 const RELAY = "https://nwkmvromjjvkqrndotpn.supabase.co/functions/v1/dlg-screen";
 let webId = null, lastEv = 0, pollT = null, pollUntil = 0;
 async function relay(path, body) {
@@ -475,18 +475,18 @@ function onScreenEvent(ev, p) {
   const v = (k) => (p[k] && p[k] !== "-" ? p[k] : "");
   if (ev === "balance") {
     verified(v("e")); setTile("t-wallet", "LKR " + v("a"), "Main wallet"); setTile("t-data", v("b") + " GB", "valid until " + v("c")); setRoaming(v("d"));
-    setStage("account"); goTab("overview", "c-account"); now("📞 On the call: Dia verified you and read your account");
+    setStage("account"); goTab("overview", "c-account"); now("📞 On the call: Ravi verified you and read your account");
   } else if (ev === "roaming_packs") {
-    voiceCards(ROAM, "roamPlans"); setStage("choose"); goTab("roaming", "c-roam"); if (v("a")) bubble("bot", v("a"), "🔊 Dia"); now("📞 Dia is reading the roaming packs: say the one you want");
+    voiceCards(ROAM, "roamPlans"); setStage("choose"); goTab("roaming", "c-roam"); if (v("a")) bubble("bot", v("a"), "🔊 Ravi"); now("📞 Ravi is reading the roaming packs: say the one you want");
   } else if (ev === "data_plans") {
-    voiceCards(DATA, "dataPlans"); setStage("choose"); goTab("data", "c-data"); if (v("a")) bubble("bot", v("a"), "🔊 Dia"); now("📞 Dia is reading the data plans: say the one you want");
+    voiceCards(DATA, "dataPlans"); setStage("choose"); goTab("data", "c-data"); if (v("a")) bubble("bot", v("a"), "🔊 Ravi"); now("📞 Ravi is reading the data plans: say the one you want");
   } else if (ev === "confirm") {
     $("mText").textContent = (v("c") + " " + v("a") + " · " + v("b")).trim();
     $("mYes").textContent = "🎙️ Say \"" + (v("d") || "Yes") + "\""; $("mNo").textContent = "🎙️ Say \"" + (v("e") || "No") + "\"";
-    $("mYes").onclick = $("mNo").onclick = () => toast("You're on a call: just say it to Dia");
-    $("mbg").classList.add("on"); setStage("confirm"); now("📞 Dia is asking you to confirm: say yes or no");
+    $("mYes").onclick = $("mNo").onclick = () => toast("You're on a call: just say it to Ravi");
+    $("mbg").classList.add("on"); setStage("confirm"); now("📞 Ravi is asking you to confirm: say yes or no");
   } else if (ev === "cancelled") {
-    closeConfirm(); bubble("bot", v("a"), "🔊 Dia"); setStage("choose"); now("📞 Nothing was activated");
+    closeConfirm(); bubble("bot", v("a"), "🔊 Ravi"); setStage("choose"); now("📞 Nothing was activated");
   } else if (ev === "activated") {
     closeConfirm(); const plan = v("a"), cat = v("d");
     setTile("t-wallet", "LKR " + v("b"), "after " + plan);
@@ -495,17 +495,17 @@ function onScreenEvent(ev, p) {
     $("bnOkT").textContent = `${plan} is active · LKR ${v("b")} · ticket ${v("e")}`; $("bnOk").classList.add("on");
     setStage("done"); goTab("overview", "c-account"); toast("✅ " + plan + " activated on the call"); now("📞 Activation done on the call: balances updated");
   } else if (ev === "transfer") {
-    $("bnAgentT").textContent = "Dia created ticket DLG-" + v("a") + " and is transferring your call to a Dialog customer care agent."; $("bnAgent").classList.add("on");
+    $("bnAgentT").textContent = "Ravi created ticket DLG-" + v("a") + " and is transferring your call to a Dialog customer care agent."; $("bnAgent").classList.add("on");
     addTicket("Call transferred to an agent", "DLG-" + v("a"), "transferred"); setStage("agent"); goTab("overview", null); toast("🎧 Transferring your call to a Dialog agent"); now("📞 Transferring the call to a human agent");
-  } else if (ev === "say" && v("a")) bubble("bot", v("a"), "🔊 Dia");
+  } else if (ev === "say" && v("a")) bubble("bot", v("a"), "🔊 Ravi");
 }
 let callStart = 0, callTimer = null;
 function orbBtn(kind) { return document.querySelector(`.demo-orb-btn.${kind}`); }
 function onCallStart() {
-  if (S.live) return; S.live = true; callStart = Date.now(); speechSynthesis && speechSynthesis.cancel();
+  if (S.live) return; S.live = true; callStart = Date.now(); $("who").textContent = "Ravi · voice"; speechSynthesis && speechSynthesis.cancel();
   $("callBtn").classList.add("hidden"); $("endBtn").classList.remove("hidden"); $("muteBtn").classList.remove("hidden");
-  setOrb("connecting", "Calling Dia…"); bubble("sys", "📞 Call started: pipeline voice (speech-to-text → Dia → text-to-speech)");
-  now("On a call with Dia (pipeline voice). The page follows the call.");
+  setOrb("connecting", "Calling Ravi…"); bubble("sys", "📞 Call started: pipeline voice (speech-to-text → Ravi → text-to-speech)");
+  now("On a call with Ravi (pipeline voice). The page follows the call.");
   callTimer = setInterval(() => {
     const ms = Date.now() - callStart, t = `${String(Math.floor(ms / 60000)).padStart(2, "0")}:${String(Math.floor(ms / 1000) % 60).padStart(2, "0")}`;
     const st = document.querySelector(".demo-orb-status"); const raw = st && st.textContent.trim();
@@ -514,16 +514,16 @@ function onCallStart() {
   }, 500);
 }
 function onCallEnd() {
-  if (!S.live) return; S.live = false; clearInterval(callTimer);
+  if (!S.live) return; S.live = false; clearInterval(callTimer); $("who").textContent = "Dia";
   $("callBtn").classList.remove("hidden"); $("endBtn").classList.add("hidden"); $("muteBtn").classList.add("hidden");
-  setOrb("idle", VLABEL.idle); bubble("sys", "📞 Call ended"); now("Call ended. Chat with Dia or call again.");
+  setOrb("idle", VLABEL.idle); bubble("sys", "📞 Call ended"); now("Call ended. Chat with Dia or call Ravi again.");
 }
 // The click-to-call SDK mounts its orb while a call is live: use it as the start/end signal (same as the Allied page)
 new MutationObserver(() => { if (document.querySelector(".demo-orb-wrap")) onCallStart(); else onCallEnd(); }).observe(document.body, { childList: true, subtree: true });
 function endCall() { const b = orbBtn("hangup"); if (b) b.click(); else onCallEnd(); }
 function startCallGuard(e) {
   if (C2C.botNumber) armRelay();
-  if (!C2C.botNumber) { e.preventDefault(); e.stopImmediatePropagation(); $("pp").classList.remove("hidden"); $("botNum").focus(); bubble("sys", "Add Dia's voice channel number in the ⚙ panel to call."); }
+  if (!C2C.botNumber) { e.preventDefault(); e.stopImmediatePropagation(); $("pp").classList.remove("hidden"); $("botNum").focus(); bubble("sys", "Add Ravi's voice channel number in the ⚙ panel to call."); }
 }
 
 /* ---------- boot ---------- */
@@ -537,7 +537,7 @@ async function boot() {
   chat.on("message", (m) => {
     if (!m || m.role !== "assistant") return;
     const { qr } = onDia(m);
-    if (m.content && m.content.trim()) { bubble("bot", m.content.trim(), S.live ? "Dia" : ""); speak(m.content.trim()); }
+    if (m.content && m.content.trim()) { bubble("bot", m.content.trim(), S.live ? "Ravi" : ""); speak(m.content.trim()); }
     if (qr && qr.length) quickButtons(qr);
     if (!S.live) setOrb("idle", VLABEL.idle);
   });
