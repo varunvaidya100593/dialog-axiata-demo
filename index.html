@@ -272,8 +272,8 @@ aside{position:sticky;top:120px}
 <!-- Kore.ai Agent Platform Web SDK: project DialogAxiata, channel "Dialog Web (chat + voice)" (dev) -->
 <script src="https://agents.kore.ai/api/sdk/embed/script"></script>
 <!-- Kore VG click-to-call (WebRTC SIP) for pipeline voice: same libraries as the Allied Bank demo -->
-<script src="https://demo.kore.ai/demo-sandbox/library/ac_webrtc.min.js" defer></script>
-<script src="https://demo.kore.ai/demo-sandbox/library/click2call.umd.js" defer></script>
+<script src="lib/ac_webrtc.min.js" defer></script>
+<script src="lib/click2call.umd.js" defer></script>
 <script>
 "use strict";
 const CFG = {
@@ -561,7 +561,7 @@ if ("speechSynthesis" in window) speechSynthesis.getVoices();
 window.addEventListener("DOMContentLoaded", () => {
   let tries = 0; const w = setInterval(() => {
     if (window.SavgClick2Call && window.SavgClick2Call.autoWireCallButtons) { applyC2C(); window.SavgClick2Call.autoWireCallButtons({ allowUISelection: true }); clearInterval(w); }
-    else if (++tries > 80) { clearInterval(w); bubble("sys", "Click-to-call library did not load from demo.kore.ai: voice calls unavailable, chat still works."); }
+    else if (++tries > 80) { clearInterval(w); bubble("sys", "Click-to-call library did not load: voice calls unavailable, chat still works."); }
   }, 100);
 });
 boot().then(applyC2C).catch((e) => { setOrb("", "Not connected"); bubble("sys", "Could not connect: " + (e.message || e)); });
